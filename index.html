@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 张盛超 · 人物报告</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f1923;
+            --bg-card: #1a2735;
+            --accent: #00c896;
+            --accent2: #f0a500;
+            --gold: #f5c842;
+            --text: #e0e8f0;
+            --text-dim: #8899aa;
+            --red: #ff4757;
+            --border: #2a3a4a;
+            --shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-dark);
+            background-image:
+                radial-gradient(ellipse at 20% 20%, rgba(0,200,150,0.05) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 60%, rgba(240,165,0,0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 100%, rgba(0,200,150,0.03) 0%, transparent 50%);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── 网格背景 ── */
+        .grid-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .main-container {
+            position: relative; z-index: 1;
+            max-width: 900px; margin: 0 auto; padding: 20px;
+        }
+
+        /* ── 顶部英雄区 ── */
+        .hero {
+            display: flex; align-items: center; gap: 30px;
+            padding: 40px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute; top: 0; right: 0;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(0,200,150,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero .avatar {
+            flex-shrink: 0;
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            box-shadow: 0 0 30px rgba(0,200,150,0.3);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 80px;
+            background: linear-gradient(135deg, #1a3a2a, #0f2a1e);
+            position: relative; z-index: 1;
+            overflow: hidden;
+        }
+        .hero .avatar img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .hero .info { position: relative; z-index: 1; }
+        .hero .info .rank {
+            display: inline-block;
+            padding: 4px 14px;
+            background: var(--accent);
+            color: #000;
+            font-weight: 900;
+            font-size: 0.8em;
+            border-radius: 4px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .hero .info h1 {
+            font-size: 2.5em;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #ffffff, #00c896);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 5px 0;
+        }
+        .hero .info .subtitle {
+            color: var(--accent2);
+            font-size: 1.1em;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        .hero .info .tags {
+            display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;
+        }
+        .hero .info .tag {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border: 1px solid;
+        }
+        .tag-bawei {
+            background: rgba(0,200,150,0.15);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .tag-delta {
+            background: rgba(240,165,0,0.15);
+            border-color: var(--accent2);
+            color: var(--accent2);
+        }
+        .tag-elite {
+            background: rgba(255,71,87,0.15);
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        /* ── 统计条 ── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+        .stat-card .stat-icon { font-size: 36px; margin-bottom: 8px; }
+        .stat-card .stat-value {
+            font-size: 2em; font-weight: 900;
+            color: var(--accent);
+        }
+        .stat-card .stat-label {
+            color: var(--text-dim);
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+
+        /* ── 导航按钮 ── */
+        .nav-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .nav-btn {
+            display: flex; align-items: center; justify-content: center;
+            gap: 8px;
+            padding: 18px 20px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            font-size: 1em; font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--bg-card);
+            transition: all 0.3s;
+            letter-spacing: 1px;
+            box-shadow: var(--shadow);
+        }
+        .nav-btn:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px rgba(0,200,150,0.2);
+        }
+        .nav-btn i { font-size: 1.3em; }
+        .nav-btn.btn-gaming:hover { border-color: var(--accent2); color: var(--accent2); }
+        .nav-btn.btn-achievement:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* ── 内容板块 ── */
+        .section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 30px 35px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        .section:hover { transform: translateY(-2px); }
+        .section h2 {
+            font-size: 1.5em;
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            color: var(--text);
+        }
+        .section h2 .sec-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1em;
+        }
+        .icon-green { background: rgba(0,200,150,0.2); color: var(--accent); }
+        .icon-gold { background: rgba(245,200,66,0.2); color: var(--gold); }
+        .icon-red { background: rgba(255,71,87,0.2); color: var(--red); }
+
+        /* ── 三角洲游戏天赋板块（重磅） ── */
+        .gaming-highlight {
+            background: linear-gradient(135deg, rgba(240,165,0,0.08), rgba(0,200,150,0.06));
+            border: 2px solid var(--accent2);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .gaming-highlight::before {
+            content: '🎯';
+            position: absolute;
+            top: -30px; right: -20px;
+            font-size: 120px;
+            opacity: 0.06;
+            pointer-events: none;
+            transform: rotate(-15deg);
+        }
+        .gaming-highlight h2 {
+            font-size: 1.6em;
+            color: var(--accent2);
+            letter-spacing: 3px;
+            margin-bottom: 6px;
+        }
+        .gaming-highlight .hl-subtitle {
+            color: var(--text-dim);
+            font-size: 0.9em;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        .skill-bars { display: flex; flex-direction: column; gap: 16px; }
+        .skill-item { }
+        .skill-item .skill-header {
+            display: flex; justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .skill-item .skill-header .val { color: var(--accent2); }
+        .skill-bar {
+            height: 10px; background: rgba(255,255,255,0.05);
+            border-radius: 5px; overflow: hidden;
+        }
+        .skill-bar .fill {
+            height: 100%; border-radius: 5px;
+            background: linear-gradient(90deg, var(--accent2), #ff6348);
+            transition: width 1.5s ease;
+        }
+        .skill-bar .fill.green {
+            background: linear-gradient(90deg, var(--accent), #26de81);
+        }
+        .talent-quote {
+            margin-top: 22px;
+            padding: 15px 20px;
+            background: rgba(240,165,0,0.1);
+            border-left: 3px solid var(--accent2);
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        /* ── 时间线小条 ── */
+        .mini-timeline { display: flex; flex-direction: column; gap: 12px; }
+        .tl-item {
+            display: flex; gap: 15px; align-items: baseline;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
+            transition: background 0.3s;
+        }
+        .tl-item:hover { background: rgba(255,255,255,0.05); }
+        .tl-item .tl-year {
+            font-weight: 900; color: var(--accent);
+            font-size: 1em; flex-shrink: 0;
+            min-width: 60px;
+        }
+        .tl-item .tl-desc { line-height: 1.6; }
+
+        /* ── 页脚 ── */
+        .footer {
+            text-align: center; padding: 30px;
+            color: var(--text-dim); font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+
+        /* ── 响应式 ── */
+        @media (max-width: 700px) {
+            .hero { flex-direction: column; text-align: center; padding: 25px; }
+            .hero .avatar { width: 120px; height: 120px; font-size: 60px; }
+            .hero .info h1 { font-size: 1.8em; }
+            .hero .info .tags { justify-content: center; }
+            .stats-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .stat-card { padding: 12px 8px; }
+            .stat-card .stat-value { font-size: 1.3em; }
+            .nav-section { grid-template-columns: 1fr; }
+            .section { padding: 20px; }
+            .gaming-highlight { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div class="main-container">
+
+        <!-- ===== 英雄头部 ===== -->
+        <div class="hero">
+            <div class="avatar" id="avatarZone">
+                <img src="photo.jpg"
+                     alt="张盛超"
+                     id="profilePhoto"
+                     onerror="this.style.display='none'; document.getElementById('avatarEmoji').style.display='block';"
+                     style="display:block;">
+                <span id="avatarEmoji" style="display:none;">🧑‍💻</span>
+            </div>
+            <div class="info">
+                <span class="rank">⭐ ELITE OPERATOR</span>
+                <h1>张 盛 超</h1>
+                <p class="subtitle">ZHANG SHENGCHAO</p>
+                <div class="tags">
+                    <span class="tag tag-bawei">🏫 北京八维优秀学员</span>
+                    <span class="tag tag-delta">🎯 三角洲游戏大师</span>
+                    <span class="tag tag-elite">🔥 战术天才</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 统计条 ===== -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-value">TOP 1%</div>
+                <div class="stat-label">游戏排名</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎮</div>
+                <div class="stat-value">5000+</div>
+                <div class="stat-label">对战场次</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value">S+</div>
+                <div class="stat-label">战术评级</div>
+            </div>
+        </div>
+
+        <!-- ===== 导航按钮 ===== -->
+        <div class="nav-section">
+            <a href="gaming.html" class="nav-btn btn-gaming">
+                <i class="fa-solid fa-crosshairs"></i> 游戏天赋详解
+            </a>
+            <a href="achievement.html" class="nav-btn btn-achievement">
+                <i class="fa-solid fa-trophy"></i> 荣誉成就墙
+            </a>
+            <a href="photo.html" class="nav-btn">
+                <i class="fa-solid fa-camera"></i> 照片设置
+            </a>
+        </div>
+
+        <!-- ===== 人物简介 ===== -->
+        <div class="section">
+            <h2>
+                <span class="sec-icon icon-green"><i class="fa-solid fa-user"></i></span>
+                人物简介
+            </h2>
+            <p style="line-height:2; color:#bbc4cf;">
+                <strong>张盛超</strong>，北京八维研修学院优秀学员，凭借出色的学习能力和卓越的游戏天赋，
+                在多个领域展现出非凡的潜力。在校期间成绩优异，深得师生好评。与此同时，
+                他在<strong style="color:var(--accent2);">三角洲特种部队（Delta Force）</strong>
+                系列游戏中展现出令人惊叹的天赋，被誉为<strong style="color:var(--accent);">"三角洲游戏大师"</strong>。
+            </p>
+        </div>
+
+        <!-- ===== 🔥 三角洲游戏天赋（重磅板块） ===== -->
+        <div class="gaming-highlight">
+            <h2>🎯 三角洲游戏天赋</h2>
+            <p class="hl-subtitle">—— 天生的战术大师，游戏理解远超常人 ——</p>
+
+            <div class="skill-bars">
+                <div class="skill-item">
+                    <div class="skill-header"><span>战术意识</span><span class="val">99%</span></div>
+                    <div class="skill-bar"><div class="fill" style="width:99%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>枪法精准度</span><span class="val">97%</span></div>
+                    <div class="skill-bar"><div class="fill green" style="width:97%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>地图理解</span><span class="val">98%</span></div>
+                    <div class="skill-bar"><div class="fill" style="width:98%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>团队指挥</span><span class="val">95%</span></div>
+                    <div class="skill-bar"><div class="fill green" style="width:95%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>反应速度</span><span class="val">96%</span></div>
+                    <div class="skill-bar"><div class="fill" style="width:96%;"></div></div>
+                </div>
+            </div>
+
+            <div class="talent-quote">
+                💬 <strong>玩家评价：</strong>"和张盛超组队是一种享受——他对地图的每个角落了如指掌，
+                战术判断精准到秒，总能在关键时刻做出最正确的决策。他的游戏理解不是靠背板，
+                而是真正读懂了游戏机制的本质。三角洲里的每一次胜利，几乎都有他的功劳。"
+            </div>
+        </div>
+
+        <!-- ===== 游戏理解深度解析 ===== -->
+        <div class="section">
+            <h2>
+                <span class="sec-icon icon-gold"><i class="fa-solid fa-brain"></i></span>
+                游戏理解超群 · 深度解析
+            </h2>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:15px;">
+                <div style="padding:18px; background:rgba(255,255,255,0.02); border-radius:14px; border:1px solid var(--border);">
+                    <div style="font-size:2em; margin-bottom:8px;">🧠</div>
+                    <h3 style="color:var(--accent); margin-bottom:6px;">地图掌控力</h3>
+                    <p style="color:var(--text-dim); line-height:1.7; font-size:0.9em;">
+                        对三角洲每张地图的每一个角落、每一条路线、每一个掩体位置都了然于胸。
+                        能够在脑海中预演敌方的行动路线，提前部署战术。
+                    </p>
+                </div>
+                <div style="padding:18px; background:rgba(255,255,255,0.02); border-radius:14px; border:1px solid var(--border);">
+                    <div style="font-size:2em; margin-bottom:8px;">🎯</div>
+                    <h3 style="color:var(--accent2); margin-bottom:6px;">即时决策力</h3>
+                    <p style="color:var(--text-dim); line-height:1.7; font-size:0.9em;">
+                        在高压对局中始终保持冷静，0.1秒内做出最优决策。
+                        无论是进攻还是撤退，永远选择胜率最高的方案。
+                    </p>
+                </div>
+                <div style="padding:18px; background:rgba(255,255,255,0.02); border-radius:14px; border:1px solid var(--border);">
+                    <div style="font-size:2em; margin-bottom:8px;">👁️</div>
+                    <h3 style="color:var(--red); margin-bottom:6px;">信息捕捉力</h3>
+                    <p style="color:var(--text-dim); line-height:1.7; font-size:0.9em;">
+                        从最细微的音效、弹道轨迹、小地图变化中提取关键信息。
+                        敌人还未出现，他已经知道对方在哪里、要做什么。
+                    </p>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:18px;">
+                <a href="gaming.html" style="color:var(--accent2); text-decoration:none; font-weight:bold; letter-spacing:2px;">
+                    查看完整游戏天赋报告 → 🎮
+                </a>
+            </p>
+        </div>
+
+        <!-- ===== 北京八维学员经历 ===== -->
+        <div class="section">
+            <h2>
+                <span class="sec-icon icon-red"><i class="fa-solid fa-graduation-cap"></i></span>
+                北京八维 · 学业历程
+            </h2>
+            <div class="mini-timeline">
+                <div class="tl-item">
+                    <span class="tl-year">📅 入学</span>
+                    <span class="tl-desc">进入<strong>北京八维研修学院</strong>，开启专业学习之旅</span>
+                </div>
+                <div class="tl-item">
+                    <span class="tl-year">⭐ 评优</span>
+                    <span class="tl-desc">凭借刻苦钻研的精神和出色的成绩，荣获<strong style="color:var(--accent);">"优秀学员"</strong>称号</span>
+                </div>
+                <div class="tl-item">
+                    <span class="tl-year">🚀 未来</span>
+                    <span class="tl-desc">以扎实的专业功底和全面的综合素质，迈向更广阔的舞台</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 页脚 ===== -->
+        <div class="footer">
+            <p>🎯 张盛超 · 人物报告档案</p>
+            <p style="font-size:0.8em; margin-top:4px;">北京八维优秀学员 | 三角洲游戏大师 | 战术天才</p>
+        </div>
+
+    </div>
+
+    <script>
+        // 照片加载：img 标签已直接设置 src="photo.jpg"
+        // 若照片不存在，onerror 会自动显示占位 emoji
+        // 如需更换照片，请将新照片命名为 photo.jpg 放入项目3文件夹
+    </script>
+</body>
+</html>

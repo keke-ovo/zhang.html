@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📸 照片 - 张盛超</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f1923;
+            --bg-card: #1a2735;
+            --accent: #00c896;
+            --accent2: #f0a500;
+            --gold: #f5c842;
+            --text: #e0e8f0;
+            --text-dim: #8899aa;
+            --border: #2a3a4a;
+            --shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-dark);
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(0,200,150,0.06) 0%, transparent 60%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .grid-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .main-container {
+            position: relative; z-index: 1;
+            max-width: 650px; width: 100%; padding: 20px;
+        }
+
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 25px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1em;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+            letter-spacing: 1px;
+        }
+        .back-btn:hover {
+            transform: translateX(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 6px 25px rgba(0,200,150,0.2);
+        }
+
+        .photo-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+            border: 2px solid var(--accent);
+            text-align: center;
+        }
+        .photo-card .card-header {
+            padding: 20px;
+            background: rgba(0,200,150,0.08);
+            border-bottom: 1px solid var(--border);
+        }
+        .photo-card .card-header h1 {
+            font-size: 1.5em; letter-spacing: 3px;
+            color: var(--accent);
+        }
+        .photo-card .card-header .sub {
+            color: var(--text-dim); font-size: 0.85em; letter-spacing: 2px; margin-top: 4px;
+        }
+        .photo-card .photo-wrapper {
+            padding: 30px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(0,0,0,0.2);
+        }
+        .photo-card .photo-wrapper img {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,200,150,0.25);
+            border: 3px solid var(--accent);
+            object-fit: contain;
+        }
+        .photo-card .photo-wrapper .no-photo {
+            font-size: 100px; padding: 60px;
+            color: var(--text-dim);
+        }
+        .photo-card .card-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+        }
+        .photo-card .card-footer a {
+            padding: 10px 22px; border-radius: 8px;
+            font-weight: bold; letter-spacing: 1px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text);
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+        .photo-card .card-footer a:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .info-tag {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 20px;
+            background: rgba(0,200,150,0.1);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            color: var(--accent);
+            font-size: 0.85em; letter-spacing: 2px;
+        }
+
+        @media (max-width: 500px) {
+            .photo-card .photo-wrapper { padding: 15px; }
+            .photo-card .photo-wrapper img { max-height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div class="main-container">
+
+        <a href="index.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> 返回人物报告
+        </a>
+
+        <div class="photo-card">
+            <div class="card-header">
+                <h1>📸 张盛超</h1>
+                <p class="sub">ZHANG SHENGCHAO · 人物照片</p>
+            </div>
+
+            <div class="photo-wrapper">
+                <img src="photo.jpg"
+                     alt="张盛超"
+                     id="profilePhoto"
+                     onerror="this.style.display='none'; document.getElementById('noPhoto').style.display='block';">
+                <div id="noPhoto" class="no-photo" style="display:none;">
+                    🧑‍💻
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <a href="index.html"><i class="fa-solid fa-home"></i> 返回主页</a>
+                <a href="gaming.html"><i class="fa-solid fa-crosshairs"></i> 游戏天赋</a>
+                <a href="achievement.html"><i class="fa-solid fa-trophy"></i> 荣誉成就</a>
+            </div>
+        </div>
+
+        <div style="text-align:center;">
+            <span class="info-tag">🏫 北京八维优秀学员</span>
+            <span class="info-tag" style="margin-left:8px; border-color:var(--accent2); color:var(--accent2); background:rgba(240,165,0,0.1);">🎯 三角洲游戏大师</span>
+        </div>
+
+    </div>
+</body>
+</html>

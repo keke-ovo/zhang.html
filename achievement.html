@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 荣誉成就 - 张盛超</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f1923;
+            --bg-card: #1a2735;
+            --accent: #00c896;
+            --accent2: #f0a500;
+            --gold: #f5c842;
+            --text: #e0e8f0;
+            --text-dim: #8899aa;
+            --red: #ff4757;
+            --border: #2a3a4a;
+            --shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-dark);
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(245,200,66,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(0,200,150,0.04) 0%, transparent 50%);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .grid-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* 粒子光点 */
+        .particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: floatUp 6s ease-in infinite;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .main-container {
+            position: relative; z-index: 1;
+            max-width: 850px; margin: 0 auto; padding: 20px;
+        }
+
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 25px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1em;
+            margin: 15px 0;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+            letter-spacing: 1px;
+        }
+        .back-btn:hover {
+            transform: translateX(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 6px 25px rgba(245,200,66,0.2);
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 45px 30px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--gold), #fff, var(--gold));
+            background-size: 200% 100%;
+            animation: gradientMove 3s ease infinite;
+        }
+        @keyframes gradientMove {
+            0%,100% { background-position: 0% 50%; }
+            50%     { background-position: 100% 50%; }
+        }
+        .page-header .icon { font-size: 75px; }
+        .page-header h1 {
+            font-size: 2.3em; font-weight: 900; letter-spacing: 3px;
+            background: linear-gradient(135deg, #fff, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 10px 0;
+        }
+        .page-header .sub {
+            color: var(--text-dim); letter-spacing: 3px; font-size: 0.95em;
+        }
+
+        /* 荣誉卡片网格 */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        .ach-card {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 28px 22px;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .ach-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 16px 40px rgba(245,200,66,0.15);
+        }
+        .ach-card .ach-icon {
+            font-size: 55px; margin-bottom: 12px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%,100% { transform: translateY(0); }
+            50%     { transform: translateY(-8px); }
+        }
+        .ach-card:nth-child(2) .ach-icon { animation-delay: 0.3s; }
+        .ach-card:nth-child(3) .ach-icon { animation-delay: 0.6s; }
+        .ach-card:nth-child(4) .ach-icon { animation-delay: 0.9s; }
+        .ach-card:nth-child(5) .ach-icon { animation-delay: 1.2s; }
+        .ach-card:nth-child(6) .ach-icon { animation-delay: 1.5s; }
+
+        .ach-card .ach-title {
+            font-weight: bold; font-size: 1.1em;
+            letter-spacing: 1px; margin-bottom: 6px;
+            color: var(--gold);
+        }
+        .ach-card .ach-desc {
+            font-size: 0.85em; color: var(--text-dim); line-height: 1.6;
+        }
+        .ach-card .ach-badge {
+            position: absolute; top: 12px; right: 12px;
+            padding: 3px 10px; border-radius: 4px;
+            font-size: 0.7em; font-weight: 900; letter-spacing: 1px;
+        }
+        .badge-gold { background: rgba(245,200,66,0.2); color: var(--gold); }
+        .badge-green { background: rgba(0,200,150,0.2); color: var(--accent); }
+        .badge-red { background: rgba(255,71,87,0.2); color: var(--red); }
+
+        /* 高亮荣誉区 */
+        .highlight-section {
+            background: linear-gradient(135deg, rgba(245,200,66,0.08), rgba(245,200,66,0.02));
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .highlight-section h2 {
+            color: var(--gold); letter-spacing: 3px;
+            margin-bottom: 20px; font-size: 1.5em;
+        }
+        .highlight-section .big-ach {
+            display: inline-block;
+            padding: 15px 35px;
+            background: rgba(245,200,66,0.1);
+            border: 2px dashed var(--gold);
+            border-radius: 15px;
+            font-size: 1.3em; font-weight: 900;
+            letter-spacing: 2px; color: var(--gold);
+            margin: 8px;
+        }
+
+        /* 八维荣誉 */
+        .bawei-section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 30px 35px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        .bawei-section h2 {
+            color: var(--accent); letter-spacing: 2px;
+            margin-bottom: 20px; font-size: 1.4em;
+        }
+        .bawei-section .cert-item {
+            display: flex; align-items: center; gap: 15px;
+            padding: 14px 18px;
+            background: rgba(0,200,150,0.03);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--accent);
+            transition: background 0.3s;
+        }
+        .cert-item:hover { background: rgba(0,200,150,0.08); }
+        .cert-item .cert-icon { font-size: 28px; flex-shrink: 0; }
+        .cert-item .cert-info h4 { color: var(--text); margin-bottom: 2px; }
+        .cert-item .cert-info p { color: var(--text-dim); font-size: 0.85em; }
+
+        /* 底部导航 */
+        .bottom-nav {
+            display: flex; justify-content: center; gap: 15px;
+            flex-wrap: wrap; margin: 25px 0;
+        }
+        .bottom-nav a {
+            padding: 13px 26px; border-radius: 10px;
+            font-weight: bold; letter-spacing: 1px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text);
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+        .bottom-nav a:hover { transform: translateY(-3px); }
+        .bottom-nav a.nav-home:hover { border-color: var(--accent); color: var(--accent); }
+        .bottom-nav a.nav-gaming:hover { border-color: var(--accent2); color: var(--accent2); }
+
+        .footer {
+            text-align: center; padding: 25px;
+            color: var(--text-dim); font-size: 0.85em; letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .page-header h1 { font-size: 1.6em; }
+            .achievement-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .ach-card { padding: 18px 12px; }
+            .highlight-section { padding: 20px; }
+            .highlight-section .big-ach { font-size: 1em; padding: 10px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="main-container">
+
+        <a href="index.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> 返回人物报告主页
+        </a>
+
+        <div class="page-header">
+            <div class="icon">🏆</div>
+            <h1>荣誉成就墙</h1>
+            <p class="sub">—— HALL OF FAME · ZHANG SHENGCHAO ——</p>
+        </div>
+
+        <!-- 最高荣誉 -->
+        <div class="highlight-section">
+            <h2>👑 至高荣誉</h2>
+            <div class="big-ach">🏫 北京八维优秀学员</div>
+            <div class="big-ach">🎯 三角洲游戏大师</div>
+            <div class="big-ach">⭐ 战术天才认证</div>
+        </div>
+
+        <!-- 游戏成就 -->
+        <div class="achievement-grid">
+            <div class="ach-card">
+                <span class="ach-badge badge-gold">传说</span>
+                <div class="ach-icon">💀</div>
+                <div class="ach-title">千人斩成就</div>
+                <div class="ach-desc">单赛季击杀数突破1000，效率冠绝全服</div>
+            </div>
+            <div class="ach-card">
+                <span class="ach-badge badge-gold">传说</span>
+                <div class="ach-icon">🎖️</div>
+                <div class="ach-title">不败战神</div>
+                <div class="ach-desc">创下连续30场不败的惊人纪录</div>
+            </div>
+            <div class="ach-card">
+                <span class="ach-badge badge-green">史诗</span>
+                <div class="ach-icon">🔫</div>
+                <div class="ach-title">枪神降临</div>
+                <div class="ach-desc">单局最高45击杀，爆头率超过60%</div>
+            </div>
+            <div class="ach-card">
+                <span class="ach-badge badge-green">史诗</span>
+                <div class="ach-icon">🛡️</div>
+                <div class="ach-title">完美防守</div>
+                <div class="ach-desc">防守模式中零失分通关最高难度</div>
+            </div>
+            <div class="ach-card">
+                <span class="ach-badge badge-red">稀有</span>
+                <div class="ach-icon">⚡</div>
+                <div class="ach-title">闪电突击</div>
+                <div class="ach-desc">最快通关纪录保持者，用时仅2分18秒</div>
+            </div>
+            <div class="ach-card">
+                <span class="ach-badge badge-red">稀有</span>
+                <div class="ach-icon">👥</div>
+                <div class="ach-title">最佳队友</div>
+                <div class="ach-desc">被社区票选为"最想组队的玩家"第一名</div>
+            </div>
+        </div>
+
+        <!-- 北京八维荣誉 -->
+        <div class="bawei-section">
+            <h2>🏫 北京八维 · 学业荣誉</h2>
+            <div class="cert-item">
+                <div class="cert-icon">📜</div>
+                <div class="cert-info">
+                    <h4>优秀学员证书</h4>
+                    <p>北京八维研修学院官方认证优秀学员</p>
+                </div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">⭐</div>
+                <div class="cert-info">
+                    <h4>专业成绩优异</h4>
+                    <p>核心专业课程成绩名列前茅，多次获得导师表彰</p>
+                </div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">🏅</div>
+                <div class="cert-info">
+                    <h4>综合实践能力突出</h4>
+                    <p>在实践项目中表现卓越，展现出优秀的实操能力和创新思维</p>
+                </div>
+            </div>
+            <div class="cert-item">
+                <div class="cert-icon">🤝</div>
+                <div class="cert-info">
+                    <h4>团队协作典范</h4>
+                    <p>在小组项目中担任核心角色，带领团队取得优异成绩</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航 -->
+        <div class="bottom-nav">
+            <a href="index.html" class="nav-home">
+                <i class="fa-solid fa-home"></i> 返回人物报告
+            </a>
+            <a href="gaming.html" class="nav-gaming">
+                <i class="fa-solid fa-crosshairs"></i> 游戏天赋详解
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>🏆 张盛超 · 荣誉成就 · 永不止步</p>
+        </div>
+    </div>
+
+    <script>
+        // 粒子光点效果
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = (5 + Math.random() * 7) + 's';
+            p.style.animationDelay = Math.random() * 6 + 's';
+            p.style.width = (2 + Math.random() * 3) + 'px';
+            p.style.height = p.style.width;
+            particlesContainer.appendChild(p);
+        }
+    </script>
+</body>
+</html>
